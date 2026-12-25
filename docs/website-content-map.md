@@ -12,8 +12,8 @@
 | 课程中心 | `courses.html` | 课程体系、校本课程、初中部招生简章、高中部招生简章、收费标准 | `edu/bjbymxx-kc.html`、`class/1039437.html`、`class/1039438.html` |
 | 师资团队 | `teachers.html` | 5 位教师：庄采芳、胡文君、闫伟、杨文静、胡泽亚 | `edu/bjbymxx-list-2.html`、`shizi/1014674`–`1014677`、`edu/bjbymxx-jianjie.html` |
 | 学校相册 | `gallery.html` | 学校环境 8 张、学员风采 3 张（点击放大 / 灯箱） | `edu/bjbymxx-xc.html`、`edu/bjbymxx-jianjie.html` |
-| 校区地址 | `address.html` | 北京朝阳上课点、地址、营业时间、公交、附近停车场、周边餐厅、地图链接 | `edu/bjbymxx-addr.html`、`addr/1008679.html`、`edu/bjbymxx.html` |
 | 招生问答 | `qa.html` | 3 篇问答文章要点（教学 / 环境 / 师资） | `edu/bjbymxx-list-5.html`、`wenda/1010962`–`1010964` |
+| 校区地址（每页底部） | 各页 `#campus-address` 信息块 | 北京朝阳上课点、地址、营业时间、公交、附近停车场、地图链接 | `edu/bjbymxx-addr.html`、`addr/1008679.html`、`edu/bjbymxx.html` |
 
 ## 重点提取的信息
 
@@ -32,7 +32,7 @@
 学校环境 8 张：教学楼、教室环境、环境展示、展示墙、篮球场、书法、环境装饰、校园绿化；
 学员风采 3 张。图片文件在 `assets/img/album/`，由原页面图片下载去重（原页面多张图片为复用同一文件）。
 
-### 地址（address.html）
+### 地址（各页底部 #campus-address 信息块）
 - 校区：北京朝阳上课点；地址：北京市朝阳区顺黄路北；营业时间：周一至周五 9:00–18:30，周末 8:30–18:30。
 - 公交：专 200 路；附近停车场 3 处（约 704 / 738 / 804 米）；周边餐厅 3 家。
 - 百度地图坐标：40.071444, 116.518833（来源页面地图链接）。
@@ -46,10 +46,11 @@
 ## 文件结构
 
 ```
-index.html  about.html  courses.html  teachers.html  gallery.html  address.html  qa.html
+index.html  about.html  courses.html  teachers.html  gallery.html  qa.html   （校区地址为每页底部信息块，无独立频道页）
 assets/
   css/style.css        全站样式（CSS 变量设计系统，响应式）
-  js/main.js           移动导航、导航高亮、相册灯箱
+  js/main.js           移动导航、导航高亮、相册灯箱、多语言切换
+  i18n/                403 条中文键 + en / es / ja / he 翻译数组
   img/
     album/             相册与学员风采（11 张）
     teachers/          教师照片（5 张）

@@ -4,8 +4,8 @@
 
 1. **学校官方网站（静态站点）**——内容底稿取自 91选校平台「北京博雅明悦全日制学校」公开页面：
    首页 `index.html`、学校简介 `about.html`、课程中心 `courses.html`（初中部 / 高中部招生简章、课程标准与收费）、
-   师资团队 `teachers.html`（5 位教师）、学校相册 `gallery.html`（11 张，含灯箱）、校区地址 `address.html`、
-   招生问答 `qa.html`。纯 HTML/CSS/JS，无构建步骤；可直接用 GitHub Pages 发布（main 分支根目录）。
+   师资团队 `teachers.html`（5 位教师）、学校相册 `gallery.html`（11 张，含灯箱）、招生问答 `qa.html`；
+   校区地址信息作为固定信息块展示在每个频道页面最底部（`#campus-address`）。站点支持语言下拉切换：中文 / English / Español / 日本語 / עברית。纯 HTML/CSS/JS，无构建步骤；可直接用 GitHub Pages 发布（main 分支根目录）。
    页面与内容来源对照见 [`docs/website-content-map.md`](docs/website-content-map.md)。
 
 2. **3D 校园模型工程**——用一份参数化规格（`scripts/boya_spec.py`）驱动两个后端：
