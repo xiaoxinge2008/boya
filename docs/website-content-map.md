@@ -7,7 +7,7 @@
 
 | 页面 | 文件 | 内容 | 来源（91选校平台 · 北京博雅明悦全日制学校） |
 |---|---|---|---|
-| 首页 | `index.html` | 分语言横幅图（中文原图 + en/es/ja/he 本地化横幅，随语言切换）、四大教学特色、关于我们摘要、课程入口、师资入口、相册入口、学员评价、问答入口、校区方位、校区地址信息块 | `edu/bjbymxx.html` |
+| 首页 | `index.html` | 分语言横幅图（中文原图 + en/es/ja/he/pt/mn/ko/ar/hi 本地化横幅，随语言切换）、四大教学特色、关于我们摘要、课程入口、师资入口、相册入口、学员评价、问答入口、校区方位、校区地址信息块 | `edu/bjbymxx.html` |
 | 学校简介 | `about.html` | 学校介绍（内嵌词条视频《揭秘北京博雅明悦：小众国际学校》）、育人主线、教学优势、校本课程体系、师资理念、环境与风采 | `edu/bjbymxx-jianjie.html`、`edu/bjbymxx.html` |
 | 课程中心 | `courses.html` | 课程体系、校本课程、初中部招生简章、高中部招生简章、收费标准 | `edu/bjbymxx-kc.html`、`class/1039437.html`、`class/1039438.html` |
 | 师资团队 | `teachers.html` | 5 位教师：庄采芳、胡文君、闫伟、杨文静、胡泽亚 | `edu/bjbymxx-list-2.html`、`shizi/1014674`–`1014677`、`edu/bjbymxx-jianjie.html` |

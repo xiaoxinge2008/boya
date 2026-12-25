@@ -76,7 +76,7 @@
   if (!KEYS.length) return;
   var INDEX = Object.create(null);
   for (var k = 0; k < KEYS.length; k++) INDEX[KEYS[k]] = k;
-  var SUPPORTED = ["zh", "en", "es", "ja", "he"];
+  var SUPPORTED = ["zh", "en", "es", "ja", "he", "pt", "mn", "ko", "ar", "hi"];
   var STORE = "boya-lang";
   var ATTRS = ["alt", "aria-label", "title", "data-caption"];
 
@@ -157,7 +157,7 @@
     }
 
     document.documentElement.lang = (lang === "zh") ? "zh-CN" : lang;
-    document.documentElement.dir = (lang === "he") ? "rtl" : "ltr";
+    document.documentElement.dir = (lang === "he" || lang === "ar") ? "rtl" : "ltr";
     var sel = document.getElementById("lang-select");
     if (sel && sel.value !== lang) sel.value = lang;
     try { window.localStorage.setItem(STORE, lang); } catch (e) { /* 忽略 */ }
