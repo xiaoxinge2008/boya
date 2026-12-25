@@ -1,4 +1,4 @@
-/* 北京博雅明悦学校 · 站点交互（原生 JS，无依赖） */
+/* 北京博雅明悦学校 · 站点交互 + 多语言（原生 JS，无依赖） */
 (function () {
   "use strict";
 
@@ -15,7 +15,7 @@
     });
   }
 
-  // 2. 当前页导航高亮（用 body[data-page] 对 data-nav 属性）
+  // 2. 当前页导航高亮
   var page = document.body.getAttribute("data-page");
   if (page) {
     var links = document.querySelectorAll("#site-nav a[data-nav]");
@@ -26,49 +26,138 @@
 
   // 3. 相册灯箱
   var items = Array.prototype.slice.call(document.querySelectorAll("[data-lightbox]"));
-  if (!items.length) return;
+  var box = null, imgEl = null, capEl = null, idx = 0;
+  if (items.length) {
+    box = document.createElement("div");
+    box.className = "lightbox";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.innerHTML =
+      '<button class="prev" aria-label="上一张">&#8249;</button>' +
+      '<img alt="">' +
+      '<button class="next" aria-label="下一张">&#8250;</button>' +
+      '<button class="close" aria-label="关闭">&#10005;</button>' +
+      '<div class="cap"></div>';
+    document.body.appendChild(box);
+    imgEl = box.querySelector("img");
+    capEl = box.querySelector(".cap");
 
-  var box = document.createElement("div");
-  box.className = "lightbox";
-  box.setAttribute("role", "dialog");
-  box.setAttribute("aria-modal", "true");
-  box.innerHTML =
-    '<button class="prev" aria-label="上一张">&#8249;</button>' +
-    '<img alt="">' +
-    '<button class="next" aria-label="下一张">&#8250;</button>' +
-    '<button class="close" aria-label="关闭">&#10005;</button>' +
-    '<div class="cap"></div>';
-  document.body.appendChild(box);
+    var show = function (i) {
+      idx = (i + items.length) % items.length;
+      var el = items[idx];
+      imgEl.src = el.getAttribute("data-lightbox") || el.querySelector("img").src;
+      imgEl.alt = el.getAttribute("data-caption") || "";
+      capEl.textContent = (el.getAttribute("data-caption") || "") + "  (" + (idx + 1) + " / " + items.length + ")";
+    };
+    var close = function () { box.classList.remove("open"); document.body.style.overflow = ""; };
+    var open = function (i) { show(i); box.classList.add("open"); document.body.style.overflow = "hidden"; };
 
-  var imgEl = box.querySelector("img");
-  var capEl = box.querySelector(".cap");
-  var idx = 0;
-
-  function show(i) {
-    idx = (i + items.length) % items.length;
-    var el = items[idx];
-    imgEl.src = el.getAttribute("data-lightbox") || el.querySelector("img").src;
-    imgEl.alt = el.getAttribute("data-caption") || "";
-    capEl.textContent = (el.getAttribute("data-caption") || "") + "  (" + (idx + 1) + " / " + items.length + ")";
-  }
-  function open(i) { show(i); box.classList.add("open"); document.body.style.overflow = "hidden"; }
-  function close() { box.classList.remove("open"); document.body.style.overflow = ""; }
-
-  items.forEach(function (el, i) {
-    if (el.tagName !== "A") el.tabIndex = 0;
-    el.addEventListener("click", function (e) { e.preventDefault(); open(i); });
-    el.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); }
+    items.forEach(function (el, i) {
+      if (el.tagName !== "A") el.tabIndex = 0;
+      el.addEventListener("click", function (e) { e.preventDefault(); open(i); });
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); }
+      });
     });
-  });
-  box.querySelector(".prev").addEventListener("click", function (e) { e.stopPropagation(); show(idx - 1); });
-  box.querySelector(".next").addEventListener("click", function (e) { e.stopPropagation(); show(idx + 1); });
-  box.querySelector(".close").addEventListener("click", close);
-  box.addEventListener("click", function (e) { if (e.target === box) close(); });
-  document.addEventListener("keydown", function (e) {
-    if (!box.classList.contains("open")) return;
-    if (e.key === "Escape") close();
-    if (e.key === "ArrowLeft") show(idx - 1);
-    if (e.key === "ArrowRight") show(idx + 1);
-  });
+    box.querySelector(".prev").addEventListener("click", function (e) { e.stopPropagation(); show(idx - 1); });
+    box.querySelector(".next").addEventListener("click", function (e) { e.stopPropagation(); show(idx + 1); });
+    box.querySelector(".close").addEventListener("click", close);
+    box.addEventListener("click", function (e) { if (e.target === box) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (!box.classList.contains("open")) return;
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft") show(idx - 1);
+      if (e.key === "ArrowRight") show(idx + 1);
+    });
+  }
+
+  // 4. 多语言切换（中文 / English / Español / 日本語 / עברית）
+  var KEYS = window.I18N_KEYS || [];
+  if (!KEYS.length) return;
+  var INDEX = Object.create(null);
+  for (var k = 0; k < KEYS.length; k++) INDEX[KEYS[k]] = k;
+  var SUPPORTED = ["zh", "en", "es", "ja", "he"];
+  var STORE = "boya-lang";
+  var ATTRS = ["alt", "aria-label", "title", "data-caption"];
+
+  function norm(s) { return String(s).replace(/\s+/g, " ").trim(); }
+
+  var textNodes = null, attrEls = null;
+
+  function collect() {
+    textNodes = [];
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentNode;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        var tag = p.nodeName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT" || tag === "OPTION" || p.id === "lang-select") {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    }, false);
+    var n;
+    while ((n = walker.nextNode())) textNodes.push(n);
+
+    attrEls = Array.prototype.slice.call(document.querySelectorAll("[alt],[aria-label],[title],[data-caption]"));
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) attrEls.push(meta);
+  }
+
+  function lookup(dict, text) {
+    var key = norm(text);
+    var i = INDEX[key];
+    return (dict && i !== undefined && dict[i]) ? dict[i] : null;
+  }
+
+  function applyLang(lang) {
+    if (SUPPORTED.indexOf(lang) < 0) lang = "zh";
+    var dict = (lang !== "zh" && window.I18N_T && window.I18N_T[lang]) || null;
+    if (!textNodes) collect();
+
+    textNodes.forEach(function (n) {
+      if (n.__orig === undefined) n.__orig = n.nodeValue;
+      if (!n.__orig || !/\S/.test(n.__orig)) return;
+      var tr = lookup(dict, n.__orig);
+      n.nodeValue = (tr !== null) ? tr : n.__orig;
+    });
+
+    attrEls.forEach(function (el) {
+      var isMeta = el.tagName === "META";
+      if (isMeta) {
+        if (el.__origDesc === undefined) el.__origDesc = el.getAttribute("content");
+        var trd = lookup(dict, el.__origDesc);
+        if (trd !== null) el.setAttribute("content", trd);
+        else if (el.__origDesc !== null) el.setAttribute("content", el.__origDesc);
+        return;
+      }
+      ATTRS.forEach(function (a) {
+        if (!el.hasAttribute(a)) return;
+        var prop = "__o_" + a.replace("-", "_");
+        if (el[prop] === undefined) el[prop] = el.getAttribute(a);
+        var tr = lookup(dict, el[prop]);
+        el.setAttribute(a, (tr !== null) ? tr : el[prop]);
+      });
+    });
+
+    if (document.__origTitle === undefined) document.__origTitle = document.title;
+    var trt = lookup(dict, document.__origTitle);
+    document.title = (trt !== null) ? trt : document.__origTitle;
+
+    document.documentElement.lang = (lang === "zh") ? "zh-CN" : lang;
+    document.documentElement.dir = (lang === "he") ? "rtl" : "ltr";
+    var sel = document.getElementById("lang-select");
+    if (sel && sel.value !== lang) sel.value = lang;
+    try { window.localStorage.setItem(STORE, lang); } catch (e) { /* 忽略 */ }
+  }
+
+  var selEl = document.getElementById("lang-select");
+  if (selEl) {
+    selEl.addEventListener("change", function () { applyLang(selEl.value); });
+  }
+  var saved = null;
+  try { saved = window.localStorage.getItem(STORE); } catch (e) { /* 忽略 */ }
+  if (saved && saved !== "zh" && SUPPORTED.indexOf(saved) >= 0) applyLang(saved);
+  window.boyaApplyLang = applyLang;   // 便于调试/测试
 })();

@@ -298,6 +298,39 @@ table.info td.price { color: var(--seal); font-weight: 700; white-space: nowrap;
   .kv { grid-template-columns: 1fr; }
 }
 
+/* ---------------- Language selector ---------------- */
+.lang-select {
+  margin-left: 10px;
+  padding: 7px 30px 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background-color: #fff;
+  color: #2f4256;
+  font-size: .88rem;
+  font-family: var(--sans);
+  line-height: 1.4;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%232f4256' stroke-width='1.6' stroke-linecap='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+.lang-select:hover { border-color: var(--navy-2); }
+.lang-select:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+/* ---------------- RTL（עברית） ---------------- */
+html[dir="rtl"] body { text-align: right; }
+html[dir="rtl"] .lang-select { margin-left: 0; margin-right: 10px; padding: 7px 12px 7px 30px; background-position: left 12px center; }
+html[dir="rtl"] .checklist li { padding-left: 0; padding-right: 26px; }
+html[dir="rtl"] .checklist li::before { left: auto; right: 0; }
+html[dir="rtl"] .quote { border-left: 0; border-right: 4px solid var(--gold); padding: 4px 18px 4px 0; }
+html[dir="rtl"] table.info th, html[dir="rtl"] table.info td { text-align: right; }
+html[dir="rtl"] .gallery-item figcaption { text-align: right; }
+html[dir="rtl"] .lightbox .cap { direction: rtl; }
+html[dir="rtl"] .breadcrumb { text-align: right; }
+html[dir="rtl"] .stats .num { direction: ltr; unicode-bidi: isolate; }
+
 @media print {
   .site-header, .site-footer, .nav-toggle, .hero-actions { display: none; }
   body { background: #fff; }
