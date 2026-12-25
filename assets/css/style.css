@@ -90,6 +90,7 @@ ul { margin: 0; padding-left: 1.2em; }
   background: #efe4d8;
 }
 .hero-banner img { width: 100%; height: auto; }
+.hero-banner video { display: block; width: 100%; height: auto; max-height: 640px; background: #000; }
 .hero-copy { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; padding: 26px 2px 6px; }
 .hero-copy h1 { margin-bottom: .25em; }
 .hero-copy p { margin: 0; max-width: 640px; color: #34506a; }

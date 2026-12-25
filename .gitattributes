@@ -7,3 +7,5 @@
 *.glb binary
 *.blend binary
 *.stl text
+*.mp4 binary
+*.webp binary
