@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.py text
+*.md text
+
+*.png binary
+*.jpg binary
+*.glb binary
+*.blend binary
+*.stl text
