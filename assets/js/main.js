@@ -145,6 +145,17 @@
     var trt = lookup(dict, document.__origTitle);
     document.title = (trt !== null) ? trt : document.__origTitle;
 
+    // 按语言切换图片：<img data-i18n-src='{"en":"...","ja":"..."}'>
+    var srcEls = document.querySelectorAll("[data-i18n-src]");
+    for (var si = 0; si < srcEls.length; si++) {
+      var se = srcEls[si];
+      if (se.__origSrc === undefined) se.__origSrc = se.getAttribute("src");
+      var smap = null;
+      try { smap = JSON.parse(se.getAttribute("data-i18n-src")); } catch (e) { smap = null; }
+      var nextSrc = (smap && lang !== "zh" && smap[lang]) ? smap[lang] : se.__origSrc;
+      if (nextSrc && se.getAttribute("src") !== nextSrc) se.setAttribute("src", nextSrc);
+    }
+
     document.documentElement.lang = (lang === "zh") ? "zh-CN" : lang;
     document.documentElement.dir = (lang === "he") ? "rtl" : "ltr";
     var sel = document.getElementById("lang-select");
