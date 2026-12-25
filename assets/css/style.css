@@ -268,7 +268,7 @@ table.info td.price { color: var(--seal); font-weight: 700; white-space: nowrap;
 .site-footer { background: #0f2537; color: #b9c7d4; padding: 46px 0 26px; margin-top: 30px; font-size: .92rem; }
 .site-footer a { color: #dbe6f0; }
 .site-footer a:hover { color: #f0d79a; }
-.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 30px; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 30px; }
 .site-footer h4 { color: #fff; font-size: 1rem; margin-bottom: .7em; }
 .site-footer ul { list-style: none; padding: 0; display: grid; gap: 6px; }
 .footer-bottom { border-top: 1px solid rgba(255, 255, 255, .12); margin-top: 30px; padding-top: 18px; font-size: .82rem; color: #8ea3b5; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
@@ -279,7 +279,7 @@ table.info td.price { color: var(--seal); font-weight: 700; white-space: nowrap;
   .cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .split, .split.reverse { grid-template-columns: 1fr; }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1.4fr 1fr; }
 }
 @media (max-width: 860px) {
   .nav-toggle { display: block; }
