@@ -80,6 +80,20 @@
   var STORE = "boya-lang";
   var ATTRS = ["alt", "aria-label", "title", "data-caption"];
 
+  // 导航栏各语言的精简频道标签（只影响顶部导航，不改变页面大标题）
+  var NAV_LABELS = {
+    zh: { home: "首页", about: "学校简介", courses: "课程中心", teachers: "师资团队", gallery: "学校相册", qa: "招生问答" },
+    en: { home: "Home", about: "About", courses: "Curriculum", teachers: "Faculty", gallery: "Gallery", qa: "Admissions" },
+    es: { home: "Inicio", about: "Nosotros", courses: "Cursos", teachers: "Profesorado", gallery: "Galería", qa: "Admisiones" },
+    ja: { home: "ホーム", about: "学校概要", courses: "カリキュラム", teachers: "教員紹介", gallery: "ギャラリー", qa: "入試Q&A" },
+    he: { home: "בית", about: "אודות", courses: "תוכנית", teachers: "סגל", gallery: "גלריה", qa: "שאלות" },
+    pt: { home: "Início", about: "Sobre", courses: "Cursos", teachers: "Docentes", gallery: "Galeria", qa: "Admissões" },
+    mn: { home: "Нүүр", about: "Сургууль", courses: "Хичээл", teachers: "Багш нар", gallery: "Зураг", qa: "Элсэлт" },
+    ko: { home: "홈", about: "학교 소개", courses: "과정", teachers: "교사진", gallery: "앨범", qa: "Q&A" },
+    ar: { home: "الرئيسية", about: "عن المدرسة", courses: "البرامج", teachers: "المعلمون", gallery: "الألبوم", qa: "الأسئلة" },
+    hi: { home: "मुखपृष्ठ", about: "परिचय", courses: "पाठ्यक्रम", teachers: "शिक्षक", gallery: "गैलरी", qa: "प्रश्न" }
+  };
+
   function norm(s) { return String(s).replace(/\s+/g, " ").trim(); }
 
   var textNodes = null, attrEls = null;
@@ -122,6 +136,14 @@
       var tr = lookup(dict, n.__orig);
       n.nodeValue = (tr !== null) ? tr : n.__orig;
     });
+
+    // 导航栏使用精简标签，保证所有语言单行显示
+    var navLabels = NAV_LABELS[lang];
+    var navLinks = document.querySelectorAll("#site-nav a[data-nav]");
+    for (var ni = 0; ni < navLinks.length; ni++) {
+      var nk = navLinks[ni].getAttribute("data-nav");
+      if (navLabels && navLabels[nk]) navLinks[ni].textContent = navLabels[nk];
+    }
 
     attrEls.forEach(function (el) {
       var isMeta = el.tagName === "META";
