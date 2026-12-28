@@ -76,13 +76,14 @@
   if (!KEYS.length) return;
   var INDEX = Object.create(null);
   for (var k = 0; k < KEYS.length; k++) INDEX[KEYS[k]] = k;
-  var SUPPORTED = ["zh", "en", "es", "ja", "he", "pt", "mn", "ko", "ar", "hi"];
+  var SUPPORTED = ["zh", "zh-TW", "en", "es", "ja", "he", "pt", "mn", "ko", "ar", "hi"];
   var STORE = "boya-lang";
   var ATTRS = ["alt", "aria-label", "title", "data-caption"];
 
   // 导航栏各语言的精简频道标签（只影响顶部导航，不改变页面大标题）
   var NAV_LABELS = {
     zh: { home: "首页", about: "学校简介", courses: "课程中心", teachers: "师资团队", gallery: "学校相册", qa: "招生问答" },
+    "zh-TW": { home: "首頁", about: "學校簡介", courses: "課程中心", teachers: "師資團隊", gallery: "學校相冊", qa: "招生問答" },
     en: { home: "Home", about: "About", courses: "Curriculum", teachers: "Faculty", gallery: "Gallery", qa: "Admissions" },
     es: { home: "Inicio", about: "Nosotros", courses: "Cursos", teachers: "Profesorado", gallery: "Galería", qa: "Admisiones" },
     ja: { home: "ホーム", about: "学校概要", courses: "カリキュラム", teachers: "教員紹介", gallery: "ギャラリー", qa: "入試Q&A" },
