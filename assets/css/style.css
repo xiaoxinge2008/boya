@@ -342,6 +342,43 @@ html[dir="rtl"] .lightbox .cap { direction: rtl; }
 html[dir="rtl"] .breadcrumb { text-align: right; }
 html[dir="rtl"] .stats .num { direction: ltr; unicode-bidi: isolate; }
 
+/* ---------------- 2027 新年主题 ---------------- */
+.ny-strip {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 16px; text-align: center;
+  background: linear-gradient(90deg, #7c1013, #a3241e 30%, #c0392b 50%, #a3241e 70%, #7c1013);
+  color: #ffe9b8; border-bottom: 2px solid #e6b566;
+  box-shadow: inset 0 -1px 0 rgba(255, 214, 120, .25);
+}
+.ny-strip .lan {
+  font-size: 1.25rem; line-height: 1; animation: ny-swing 2.2s ease-in-out infinite;
+  transform-origin: top center; filter: drop-shadow(0 2px 6px rgba(255, 180, 60, .55));
+}
+.ny-strip .lan:last-child { animation-delay: 1.1s; }
+.ny-main {
+  font-family: var(--serif); font-weight: 700; font-size: 1.04rem;
+  letter-spacing: .14em; color: #ffe08a;
+  text-shadow: 0 1px 8px rgba(255, 214, 120, .45);
+  animation: ny-glow 2.6s ease-in-out infinite;
+}
+.ny-sub { display: block; font-size: .8rem; letter-spacing: .08em; color: #fff3d6; margin-top: 1px; }
+.ny-footer { color: #f0d79a; }
+@keyframes ny-swing {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(7deg); }
+  75% { transform: rotate(-7deg); }
+}
+@keyframes ny-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .82; }
+}
+.site-header { border-bottom: 2px solid #e6b566; }
+.hero-banner { border: 3px solid #e6b566; }
+.page-head {
+  background: linear-gradient(120deg, #7c1013 0%, #a3241e 55%, #b03a2e 100%);
+}
+.page-head::after { border-color: rgba(255, 214, 120, .16); }
+.site-footer { border-top: 3px solid #e6b566; }
 @media print {
   .site-header, .site-footer, .nav-toggle, .hero-actions { display: none; }
   body { background: #fff; }

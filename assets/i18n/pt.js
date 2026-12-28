@@ -403,5 +403,7 @@ window.I18N_T["pt"] = [
   "Pré-visualização do teste de eixo 3D do campus da Escola Beijing Boya Mingyue",
   "Perguntas e respostas sobre admissões na Escola Beijing Boya Mingyue: como ensinar, como é o ambiente e como é o corpo docente-os principais pontos dos três artigos oficiais de perguntas e respostas.",
   "A equipe de professores da Escola Beijing Boya Mingyue: Zhuang Caifang (música bilíngue), Hu Wenjun (instrutor de arte/coleção), Yan Wei (física do ensino médio, matemática), Yang Wenjing (matemática), Hu Zeya (esportes/beisebol).",
-  "Professor de Educação Física Hu Zeya"
+  "Professor de Educação Física Hu Zeya",
+  "Feliz Ano Novo 2027 · Ano da Cabra",
+  "A Aurora Boya Academy of Beijing deseja um Ano Novo próspero e cheio de felicidade"
 ];

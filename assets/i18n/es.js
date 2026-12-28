@@ -403,5 +403,7 @@ window.I18N_T["es"] = [
   "Vista previa isométrica del modelo 3D del campus de Aurora Boya Academy of Beijing",
   "Preguntas y respuestas de admisión de Aurora Boya Academy of Beijing: cómo es la enseñanza, el entorno y el profesorado — resumen de tres artículos.",
   "Profesorado de Aurora Boya Academy of Beijing: Zhuang Caifang (música bilingüe), Hu Wenjun (arte / tutora de portafolios), Yan Wei (física y matemáticas de bachillerato), Yang Wenjing (matemáticas), Hu Zeya (educación física / béisbol).",
-  "Profesor de educación física Hu Zeya"
+  "Profesor de educación física Hu Zeya",
+  "¡Feliz Año Nuevo 2027! · Año de la Cabra",
+  "Aurora Boya Academy of Beijing les desea un próspero Año Nuevo lleno de felicidad"
 ];
