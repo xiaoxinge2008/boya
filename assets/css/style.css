@@ -61,9 +61,9 @@ ul { margin: 0; padding-left: 1.2em; }
   backdrop-filter: saturate(1.4) blur(10px);
   border-bottom: 1px solid var(--line);
 }
-.header-inner { display: flex; align-items: center; gap: 12px; min-height: 84px; }
+.header-inner { display: flex; align-items: center; gap: 12px; min-height: 100px; }
 .brand { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
-.brand img { height: 80px; width: auto; }
+.brand img { height: 96px; width: auto; }
 .brand-name { font-family: var(--serif); font-weight: 700; color: var(--navy); font-size: .98rem; line-height: 1.2; }
 .brand-name small { display: block; font-family: var(--sans); font-weight: 400; font-size: .64rem; color: var(--muted); letter-spacing: .04em; }
 .site-nav { margin-left: auto; display: flex; align-items: center; gap: 0; flex-wrap: nowrap; min-width: 0; }
@@ -275,8 +275,8 @@ table.info td.price { color: var(--seal); font-weight: 700; white-space: nowrap;
 
 /* Responsive */
 @media (max-width: 1220px) {
-  .header-inner { gap: 10px; min-height: 78px; }
-  .brand img { height: 72px; }
+  .header-inner { gap: 10px; min-height: 92px; }
+  .brand img { height: 88px; }
   .brand-name { font-size: .88rem; }
   .brand-name small { font-size: .6rem; }
   .site-nav a { padding: 6px 7px; font-size: .8rem; }
