@@ -405,5 +405,20 @@ window.I18N_T["en"] = [
   "Faculty of Aurora Boya Academy of Beijing: Zhuang Caifang (bilingual music), Hu Wenjun (art / portfolio mentor), Yan Wei (high school physics & maths), Yang Wenjing (mathematics), Hu Zeya (PE / baseball).",
   "PE teacher Hu Zeya",
   "Happy New Year 2027 · Year of the Goat",
-  "Warm New Year wishes from Aurora Boya Academy of Beijing — may the new year bring you every happiness"
+  "Warm New Year wishes from Aurora Boya Academy of Beijing — may the new year bring you every happiness",
+  "News Center",
+  "/ News Center",
+  "Featured Good News",
+  "Good News 2026",
+  "Sharing the school's good news and celebrating student growth",
+  "Good News (1)",
+  "Good News (2)",
+  "Good News (3)",
+  "Good News (4)",
+  "Latest Updates",
+  "News Center · Aurora Boya Academy of Beijing",
+  "News Center of Aurora Boya Academy of Beijing: featured good news of 2026 — sharing the school's good news and celebrating student growth.",
+  "Previous",
+  "Next",
+  "Close"
 ];

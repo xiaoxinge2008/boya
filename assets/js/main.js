@@ -82,17 +82,17 @@
 
   // 导航栏各语言的精简频道标签（只影响顶部导航，不改变页面大标题）
   var NAV_LABELS = {
-    zh: { home: "首页", about: "学校简介", courses: "课程中心", teachers: "师资团队", gallery: "学校相册", qa: "招生问答" },
-    "zh-TW": { home: "首頁", about: "學校簡介", courses: "課程中心", teachers: "師資團隊", gallery: "學校相冊", qa: "招生問答" },
-    en: { home: "Home", about: "About", courses: "Curriculum", teachers: "Faculty", gallery: "Gallery", qa: "Admissions" },
-    es: { home: "Inicio", about: "Nosotros", courses: "Cursos", teachers: "Profesorado", gallery: "Galería", qa: "Admisiones" },
-    ja: { home: "ホーム", about: "学校概要", courses: "カリキュラム", teachers: "教員紹介", gallery: "ギャラリー", qa: "入試Q&A" },
-    he: { home: "בית", about: "אודות", courses: "תוכנית", teachers: "סגל", gallery: "גלריה", qa: "שאלות" },
-    pt: { home: "Início", about: "Sobre", courses: "Cursos", teachers: "Docentes", gallery: "Galeria", qa: "Admissões" },
-    mn: { home: "Нүүр", about: "Сургууль", courses: "Хичээл", teachers: "Багш нар", gallery: "Зураг", qa: "Элсэлт" },
-    ko: { home: "홈", about: "학교 소개", courses: "과정", teachers: "교사진", gallery: "앨범", qa: "Q&A" },
-    ar: { home: "الرئيسية", about: "عن المدرسة", courses: "البرامج", teachers: "المعلمون", gallery: "الألبوم", qa: "الأسئلة" },
-    hi: { home: "मुखपृष्ठ", about: "परिचय", courses: "पाठ्यक्रम", teachers: "शिक्षक", gallery: "गैलरी", qa: "प्रश्न" }
+    zh: { home: "首页", about: "学校简介", courses: "课程中心", teachers: "师资团队", gallery: "学校相册", news: "新闻中心", qa: "招生问答" },
+    "zh-TW": { home: "首頁", about: "學校簡介", courses: "課程中心", teachers: "師資團隊", gallery: "學校相冊", news: "新聞中心", qa: "招生問答" },
+    en: { home: "Home", about: "About", courses: "Curriculum", teachers: "Faculty", gallery: "Gallery", news: "News", qa: "Admissions" },
+    es: { home: "Inicio", about: "Nosotros", courses: "Cursos", teachers: "Profesorado", gallery: "Galería", news: "Noticias", qa: "Admisiones" },
+    ja: { home: "ホーム", about: "学校概要", courses: "カリキュラム", teachers: "教員紹介", gallery: "ギャラリー", news: "ニュース", qa: "入試Q&A" },
+    he: { home: "בית", about: "אודות", courses: "תוכנית", teachers: "סגל", gallery: "גלריה", news: "חדשות", qa: "שאלות" },
+    pt: { home: "Início", about: "Sobre", courses: "Cursos", teachers: "Docentes", gallery: "Galeria", news: "Notícias", qa: "Admissões" },
+    mn: { home: "Нүүр", about: "Сургууль", courses: "Хичээл", teachers: "Багш нар", gallery: "Зураг", news: "Мэдээ", qa: "Элсэлт" },
+    ko: { home: "홈", about: "학교 소개", courses: "과정", teachers: "교사진", gallery: "앨범", news: "뉴스", qa: "Q&A" },
+    ar: { home: "الرئيسية", about: "عن المدرسة", courses: "البرامج", teachers: "المعلمون", gallery: "الألبوم", news: "الأخبار", qa: "الأسئلة" },
+    hi: { home: "मुखपृष्ठ", about: "परिचय", courses: "पाठ्यक्रम", teachers: "शिक्षक", gallery: "गैलरी", news: "समाचार", qa: "प्रश्न" }
   };
 
   function norm(s) { return String(s).replace(/\s+/g, " ").trim(); }
