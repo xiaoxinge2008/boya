@@ -342,6 +342,8 @@ html[dir="rtl"] .lightbox .cap { direction: rtl; }
 html[dir="rtl"] .breadcrumb { text-align: right; }
 html[dir="rtl"] .stats .num { direction: ltr; unicode-bidi: isolate; }
 
+#fx { position: fixed; inset: 0; z-index: 25; pointer-events: none; }
+
 /* ---------------- 2027 新年主题 ---------------- */
 .ny-strip {
   display: flex; align-items: center; justify-content: center; gap: 16px;
