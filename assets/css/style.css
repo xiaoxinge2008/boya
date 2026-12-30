@@ -186,6 +186,12 @@ ul { margin: 0; padding-left: 1.2em; }
 .gallery-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .gallery-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
+/* News grid (喜报海报 9:16，点击区域缩小居中) */
+.news-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; max-width: 720px; margin: 0 auto; }
+.news-grid .gallery-item { aspect-ratio: 9 / 14; }
+.news-grid .gallery-item figcaption { font-size: .82rem; padding: 22px 10px 8px; }
+@media (max-width: 980px) { .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 420px; } }
+
 /* Lightbox */
 .lightbox {
   position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center;
